@@ -4,10 +4,10 @@ namespace ToDoList.Domain.Repositories
 {
     public interface ITarefaRepository
     {
-        Task<List<Tarefa>> GetAllAsync();
-        Task<Tarefa> GetByIdAsync(int id);
+        Task<IEnumerable<Tarefa>> GetAllAsync();
+        Task<Tarefa?> GetByIdAsync(int id);
         Task AddAsync(Tarefa tarefa);
-        Task SaveChangesAsync();
-        Task DeleteTarefaAsync(int id);
+        Task UpdateAsync(Tarefa tarefa);
+        Task DeleteAsync(int id);
     }
 }

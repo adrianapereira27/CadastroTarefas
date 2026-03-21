@@ -5,7 +5,7 @@ using System.Reflection;
 
 namespace ToDoList.Infrastructure
 {
-    class ToDoListDbContext : DbContext
+    public class ToDoListDbContext : DbContext
     {
         // construtor
         public ToDoListDbContext(DbContextOptions<ToDoListDbContext> options) : base(options)

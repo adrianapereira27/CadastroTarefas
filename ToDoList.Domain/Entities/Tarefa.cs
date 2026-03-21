@@ -1,4 +1,6 @@
 ﻿
+using ToDoList.Domain.Enums;
+
 namespace ToDoList.Domain.Entities
 {
     public sealed class Tarefa  // sealed (não pode ser herdada)
@@ -8,18 +10,16 @@ namespace ToDoList.Domain.Entities
         public string Titulo { get; private set; }
 
         public string Descricao { get; private set; }
+        public StatusTarefa Status { get; private set; }
+        public DateTime DataCriacao { get; private set; }
 
-        public DateTime? DataLimite { get; private set; }
-
-        public bool Concluida { get; private set; }
-
-        public Tarefa(string titulo, string descricao, DateTime? dataLimite, bool concluida)
+        public Tarefa(string titulo, string descricao)
         {
             Validar(titulo);
             Titulo = titulo;
             Descricao = descricao;
-            DataLimite = dataLimite;
-            Concluida = concluida;
+            DataCriacao = DateTime.UtcNow;
+            Status = StatusTarefa.Pendente;
         }
 
         private void Validar(string Titulo)
