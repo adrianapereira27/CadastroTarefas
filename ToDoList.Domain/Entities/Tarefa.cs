@@ -45,7 +45,6 @@ namespace ToDoList.Domain.Entities
             if (descricao?.Length > 200)
                 throw new ArgumentException("A descrição deve ter no máximo 200 caracteres.");
         }
-
-        
+                
     }
 }
