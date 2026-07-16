@@ -18,7 +18,7 @@ namespace ToDoList.Domain.Entities
             Validar(titulo, descricao);
             Titulo = titulo;
             Descricao = descricao;
-            DataCriacao = DateTime.UtcNow;
+            DataCriacao = DateTime.Now;
             Status = StatusTarefa.Pendente;
         }
 

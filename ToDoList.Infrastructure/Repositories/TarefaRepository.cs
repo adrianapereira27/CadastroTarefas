@@ -4,7 +4,7 @@ using ToDoList.Domain.Repositories;
 
 namespace ToDoList.Infrastructure.Repositories
 {
-    class TarefaRepository : ITarefaRepository
+    public class TarefaRepository : ITarefaRepository
     {
         private readonly ToDoListDbContext _dbContext;
 

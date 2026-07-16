@@ -35,7 +35,7 @@ namespace ToDoList.Infrastructure.Configurations
             // DataCriacao: obrigatório, valor padrão = agora
             builder.Property(e => e.DataCriacao)
                 .IsRequired()
-                .HasDefaultValueSql("NOW()");
+                .HasDefaultValueSql("CURRENT_TIMESTAMP(6)");
 
         }
     }

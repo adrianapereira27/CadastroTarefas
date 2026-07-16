@@ -1,5 +1,9 @@
 using ToDoList.Infrastructure;
 using Microsoft.EntityFrameworkCore;
+using ToDoList.Domain.Repositories;
+using ToDoList.Infrastructure.Repositories;
+using ToDoList.Application.Interfaces;
+using ToDoList.Application.Services;
 
 
 var builder = WebApplication.CreateBuilder(args);
@@ -13,6 +17,12 @@ builder.Services.AddDbContext<ToDoListDbContext>(options =>
         connectionString,
         ServerVersion.AutoDetect(connectionString));
 });
+
+// Repositório (Infrastructure)
+builder.Services.AddScoped<ITarefaRepository, TarefaRepository>();
+
+// Service (Application)
+builder.Services.AddScoped<ITarefaService, TarefaService>();
 
 
 builder.Services.AddControllers();
